@@ -78,6 +78,53 @@ public class Main {
             if (deletedWorkout == null) {
                 System.out.println("Workout class successfully deleted.");
             }
+            // VG: Read all members
+            MemberRepository memberRepository = new MemberRepository();
+
+            System.out.println("\nAll gym members:");
+
+            for (Member member : memberRepository.findAll()) {
+                System.out.println(
+                        member.getId() + " | " +
+                                member.getName() + " | " +
+                                member.getEmail()
+                );
+            }
+            // VG: Show booked workout classes for a member
+            System.out.println("\nErik Johansson's booked workout classes:");
+
+            for (WorkoutClass workout : memberRepository.findBookedWorkouts(1)) {
+                System.out.println(
+                        workout.getName() + " | " +
+                                workout.getWeekday() + " | " +
+                                workout.getStartTime()
+                );
+            }
+            // VG: Book a workout class
+            System.out.println("\nBook a workout class:");
+
+            boolean booked = memberRepository.bookWorkout(1, 3);
+
+            if (booked) {
+                System.out.println("Workout successfully booked.");
+            } else {
+                System.out.println("Booking could not be completed.");
+            }
+            // VG: Show updated bookings
+            System.out.println("\nErik Johansson's updated bookings:");
+
+            for (WorkoutClass workout : memberRepository.findBookedWorkouts(1)) {
+                System.out.println(workout.getName());
+            }
+
+// Check duplicate booking
+            System.out.println("\nTest duplicate booking:");
+
+            boolean duplicateBooking = memberRepository.bookWorkout(1, 3);
+
+            if (!duplicateBooking) {
+                System.out.println("Duplicate booking prevented.");
+            }
 
         } finally {
             JpaUtil.close();

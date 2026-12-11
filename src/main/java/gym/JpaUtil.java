@@ -27,6 +27,7 @@ public class JpaUtil {
 
             config.addAnnotatedClass(Instructor.class);
             config.addAnnotatedClass(WorkoutClass.class);
+            config.addAnnotatedClass(Member.class);
 
             config.getProperties().put(
                     "hibernate.connection.datasource", dataSource
