@@ -37,3 +37,13 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Local settings and secrets ###
+.idea/workspace.xml
+.idea/dataSources/
+.idea/dataSources.xml
+.idea/dataSources.local.xml
+.idea/shelf/
+.env
+.env.*
+.idea/data_source_mapping.xml
+.idea/

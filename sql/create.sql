@@ -67,7 +67,7 @@ from instructor
                    ON instructor.id = workout_class.instructor_id
 group by instructor.id, instructor.name;
 
--- Task 3.4: Find instructors wothout workout classes
+-- Task 3.4: Find instructors without workout classes
 select instructor.name
 from instructor
 left join workout_class
